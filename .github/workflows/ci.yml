@@ -35,6 +35,9 @@ jobs:
       # The program tests run the compiled .so under Mollusk.
       - name: Build program (SBF)
         run: cargo build-sbf --manifest-path program/Cargo.toml
+      # A test program that calls the registry through CPI.
+      - name: Build test fixtures (SBF)
+        run: cargo build-sbf --manifest-path program/tests/fixtures/cpi-caller/Cargo.toml
       - name: Test (includes the known-answer tests)
         run: cargo test --workspace --release
       - name: Known-answer tests through the CLI
