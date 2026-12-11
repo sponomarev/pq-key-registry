@@ -430,9 +430,12 @@ without an index.
 | 82 | 32 | `lock` |
 
 Fields are bytes and byte arrays, so there is no alignment padding. The
-account holds the rent-exempt minimum for 114 bytes: currently
-`(128 + 114) × 6960 = 1,684,320` lamports (about 0.0017 SOL). This is a
-one-time deposit, not a recurring fee, and `Close` refunds all of it.
+account holds the rent-exempt minimum for 114 bytes,
+`(128 + 114) × lamports_per_byte` with the rate from the Rent sysvar. On
+2026-12-11 the rate was 2,575 on mainnet and devnet, so the deposit was
+623,150 lamports (about 0.00062 SOL); clients should read it from the Rent
+sysvar or `getMinimumBalanceForRentExemption` rather than hard-code it. This
+is a one-time deposit, not a recurring fee, and `Close` refunds all of it.
 
 ## Instructions
 
@@ -479,7 +482,7 @@ A PDA signs only through CPI, so PDAs may not register. `Update`
 and `Close` also check that the registry is owned by the program, is
 initialized, belongs to the signing wallet and sits at its PDA.
 
-Errors are `ProgramError::Custom(code)`:
+The program's own errors are `ProgramError::Custom(code)`:
 
 | Code | Error | Meaning |
 |---|---|---|
@@ -494,9 +497,26 @@ Errors are `ProgramError::Custom(code)`:
 | 8 | `LockReused` | `Update` would store the lock it opens. |
 | 9 | `NotTopLevel` | The instruction was invoked through CPI. |
 
-Compute units, measured under Mollusk: `Create` about 6,200 (most of it the
-PDA bump search and the System Program CPI), `Update` about 970, `Close`
-about 840 (each including the PDA re-derivation and the lock's SHA-256).
+Other failures return built-in `ProgramError` variants:
+
+| Error | Meaning |
+|---|---|
+| `InvalidInstructionData` | Unknown discriminator, or data of the wrong length. |
+| `NotEnoughAccountKeys` | Fewer accounts than the instruction takes. |
+| `MissingRequiredSignature` | The wallet did not sign. |
+| `InvalidArgument` | The registry, or the `Close` destination, is not writable. |
+| `IncorrectProgramId` | The third `Create` account is not the System Program. |
+| `AccountNotRentExempt` | `Create` with less than the deposit at the PDA. |
+| `IllegalOwner` | `Update` or `Close` on an account owned by neither this program nor the System Program. |
+| `InvalidAccountData` | `Update` or `Close` on a program account that is not an initialized registry (wrong length, or `account_version` other than 1). |
+
+Errors from the System Program CPI in `Create` pass through unchanged.
+
+Compute units, measured under Mollusk: `Create` 3,213 when the PDA bump is
+255 and 1,500 more for each bump below it, because the bump search pays for
+one address derivation per candidate. Half of all wallets get bump 255, so
+`Create` costs about 4,700 on average. `Update` costs 941 and `Close` 825
+(each including the PDA re-derivation and the lock's SHA-256).
 
 ## Lifecycle and Q-day
 
@@ -557,9 +577,13 @@ is expected to work as follows:
   No proof of possession is needed beforehand: inclusion in the root the
   owner committed already shows the key is theirs.
 - **Spend size.** The PQ part alone is `key_set + 4 + 160 + pk + sig` bytes.
-  With the default key set (10 bytes) that is at most about 1.8 KB for
-  FN-DSA-R3-512, 3.9 KB for ML-DSA-44 and 8.1 KB for SLH-DSA-128s, all above
-  today's 1232-byte transaction limit. Raising that limit is a separate
+  With the default key set (10 bytes) that is at most 1,823 bytes for
+  FN-DSA-R3-512, 3,916 for ML-DSA-44 and 8,062 for SLH-DSA-SHA2-128s. A
+  legacy or v0 transaction holds 1,232 bytes, so none of them fits there. A
+  v1 transaction, active on mainnet since epoch 1035, holds 4,096:
+  FN-DSA-R3-512 fits with room to spare, ML-DSA-44 leaves 180 bytes for the
+  rest of the transaction (its signatures, account keys and instructions),
+  and SLH-DSA-SHA2-128s does not fit. Raising the limit further is a separate
   effort.
 - **Wallets.** Only ed25519 wallets have registries: PDAs may not register,
   so a PDA stays under the program that derives it.
