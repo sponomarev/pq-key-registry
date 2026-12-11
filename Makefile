@@ -39,3 +39,8 @@ build-sbf-program:
 test-cli:
 	cargo test --release --manifest-path cli/Cargo.toml $(ARGS)
 	cargo run --release -p solana-pq-key-registry -- kat
+
+# Writes program/benches/compute_units.md when compute units change. Needs the
+# program built with `make build-sbf-program` first.
+bench-%:
+	cargo bench --manifest-path $*/Cargo.toml $(ARGS)

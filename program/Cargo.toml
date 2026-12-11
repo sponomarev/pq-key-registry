@@ -22,11 +22,16 @@ solana-address = { workspace = true, features = ["curve25519"] }
 [dev-dependencies]
 # Tests run the compiled program: `cargo build-sbf` first.
 mollusk-svm = { workspace = true }
+mollusk-svm-bencher = { workspace = true }
 solana-pq-key-registry-interface = { workspace = true, features = ["std"] }
 solana-account = { workspace = true }
 solana-instruction = { workspace = true }
 solana-program-error = { workspace = true }
 solana-pubkey = { workspace = true }
+
+[[bench]]
+name = "compute_units"
+harness = false
 
 [lints]
 workspace = true

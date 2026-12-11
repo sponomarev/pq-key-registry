@@ -79,3 +79,4 @@ wincode = "0.6"
 
 # Testing
 mollusk-svm = "0.18"
+mollusk-svm-bencher = "0.18"
