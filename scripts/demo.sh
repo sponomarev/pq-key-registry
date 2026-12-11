@@ -111,7 +111,7 @@ SIGN=(--mnemonic "$MNEMONIC" --fee-payer payer.json)
 # SLH-DSA-SHA2-128s) from the wallet's seed, signs and verifies a test
 # message with every key, and builds the root. Only if that self-check passes
 # does it send, in one transaction, a transfer of the deposit to the PDA
-# (from the fee payer: ~0.0017 SOL, refundable) and `Create { root, lock }`,
+# (from the fee payer: ~0.0006 SOL, refundable) and `Create { root, lock }`,
 # signed by the wallet. The program creates the 114-byte PDA and stores
 # { wallet, root, lock } in it. Registering again would fail: one PDA per
 # wallet.
