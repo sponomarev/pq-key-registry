@@ -44,7 +44,8 @@ root, and the on-chain registry.
    authorized by its ed25519 signature, together with an update lock. It can
    replace the root or close the account at any time, by revealing the
    lock's secret, which only the wallet seed can derive. The account costs a
-   refundable deposit of about 0.0017 SOL.
+   refundable deposit, the rent-exempt minimum for 114 bytes (623,150
+   lamports, about 0.00062 SOL, on 2026-12-11).
 3. **Q-day (not this repository).** The cluster halts and restores registry
    state from a snapshot. A forged ed25519 signature cannot open the update
    lock, so a wallet that registered before the attack keeps its root in
