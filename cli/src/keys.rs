@@ -1,10 +1,12 @@
 //! The keys a command commits, and the key file.
 
 use {
-    crate::chain::Sent,
-    crate::import::ImportSpec,
-    crate::session::{report, Kind},
-    crate::wallet::WalletArgs,
+    crate::{
+        chain::Sent,
+        import::ImportSpec,
+        session::{report, Kind},
+        wallet::WalletArgs,
+    },
     clap::Args,
     solana_pq_key_registry_interface::scheme::SchemeId,
     solana_pq_key_registry_keygen::{

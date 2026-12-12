@@ -40,6 +40,12 @@ mod session;
 mod wallet;
 
 use {
+    crate::{
+        keys::KeyArgs,
+        lock::{LockArgs, NewLockArgs, SeedOrPassphrase},
+        session::{report, Kind, Session},
+        wallet::WalletArgs,
+    },
     chain::{Client, NetArgs, SignerArgs},
     clap::{Args, Parser, Subcommand},
     solana_pq_key_registry_interface::{merkle::Hash32, scheme::SchemeId},
@@ -51,13 +57,6 @@ use {
     solana_pubkey::Pubkey,
     solana_signature::Signature,
     std::{fs, path::PathBuf, process::ExitCode},
-};
-
-use crate::{
-    keys::KeyArgs,
-    lock::{LockArgs, NewLockArgs, SeedOrPassphrase},
-    session::{report, Kind, Session},
-    wallet::WalletArgs,
 };
 
 #[derive(Parser)]

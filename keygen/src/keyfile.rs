@@ -21,9 +21,9 @@
 //! Byte strings are standard base64 with padding. [`KeyFile::verify`] checks a
 //! file on its own: the keys are exactly the key set, and `root` is the root
 //! rebuilt from them with every other leaf empty. The root binds `wallet`, so
-//! a key file cannot be relabeled for another wallet. Proofs are not stored: they
-//! follow from the listed keys. `imported` marks a key generated elsewhere;
-//! it does not enter the root.
+//! a key file cannot be relabeled for another wallet. Proofs are not stored:
+//! they follow from the listed keys. `imported` marks a key generated
+//! elsewhere; it does not enter the root.
 
 use {
     crate::{
@@ -131,8 +131,8 @@ impl KeyFile {
 
     /// Checks the file without any secret: the format tag and wallet, that
     /// the keys are exactly the key set in canonical order, correctly
-    /// labeled and with the right lengths, and that `root` is the root built from them with every other
-    /// leaf empty.
+    /// labeled and with the right lengths, and that `root` is the root built
+    /// from them with every other leaf empty.
     pub fn verify(&self) -> Result<(), Error> {
         if self.format != KEY_FILE_FORMAT {
             return Err(bad(format!("unknown format {:?}", self.format)));

@@ -16,9 +16,9 @@ use {
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum RegistryInstruction {
     /// `[0, root:[32], lock_nonce:[16], lock:[32]]`. Creates the registry and
-    /// stores a non-zero root and the first (non-zero) update lock. Moves no lamports:
-    /// the registry must already hold the rent-exempt minimum, from a System
-    /// Program transfer earlier in the transaction.
+    /// stores a non-zero root and the first (non-zero) update lock. Moves no
+    /// lamports: the registry must already hold the rent-exempt minimum,
+    /// from a System Program transfer earlier in the transaction.
     ///
     /// Accounts: `[s] wallet`, `[w] registry`, `[] system_program`.
     Create {

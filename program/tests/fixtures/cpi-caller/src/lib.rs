@@ -4,9 +4,9 @@
 //!
 //! Accounts: two or three accounts for the target program, then the target
 //! program itself. Invokes it with this instruction's data and those
-//! accounts, keeping their signer and writable flags. The registry program tests use it to send
-//! registry instructions through CPI with the wallet's signature, as any
-//! program a wallet signs a transaction for could.
+//! accounts, keeping their signer and writable flags. The registry program
+//! tests use it to send registry instructions through CPI with the wallet's
+//! signature, as any program a wallet signs a transaction for could.
 
 use pinocchio::{
     cpi::invoke,

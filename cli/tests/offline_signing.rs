@@ -158,9 +158,10 @@ impl Fixture {
     }
 
     /// The imported key's holder makes the key and its self-check signature
-    /// (`key.pk`, `key.sig`); the wallet's keypair is written for `wallet_sign`,
-    /// which stands in for the hardware wallet. Both stand-ins live here, not
-    /// in the released tool, because the holder's secret key is never needed.
+    /// (`key.pk`, `key.sig`); the wallet's keypair is written for
+    /// `wallet_sign`, which stands in for the hardware wallet. Both
+    /// stand-ins live here, not in the released tool, because the holder's
+    /// secret key is never needed.
     fn holder_files(&self) {
         let backend = RustCryptoBackend;
         let scheme: SchemeId = "0x0101".parse().unwrap();
@@ -337,8 +338,10 @@ fn send_signed_refuses_a_signature_of_another_key() {
 /// so; `register` has nothing to warn about.
 #[test]
 fn an_unsent_update_warns_that_it_contains_the_unlock() {
-    use solana_pq_key_registry_interface::state::{Registry, ACCOUNT_LEN};
-    use solana_pq_key_registry_keygen::derive::LockSecret;
+    use {
+        solana_pq_key_registry_interface::state::{Registry, ACCOUNT_LEN},
+        solana_pq_key_registry_keygen::derive::LockSecret,
+    };
 
     let f = Fixture::new("warn");
     f.holder_files();

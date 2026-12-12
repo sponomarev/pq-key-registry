@@ -148,8 +148,7 @@ mod tests {
     /// mnemonic.
     #[test]
     fn wallet_source_flags_exclude_each_other() {
-        use crate::Cli;
-        use clap::Parser;
+        use {crate::Cli, clap::Parser};
         let a = "HAgk14JpMQLgt6rVgv7cBQFJWFto5Dqxi472uT3DKpqk";
         let ok = |args: &[&str]| Cli::try_parse_from(["x", "root"].iter().chain(args)).is_ok();
         assert!(ok(&["--keypair", "k"]));

@@ -38,11 +38,11 @@ pub trait SignatureBackend {
 /// - SLH-DSA: `slh_keygen_internal(SK.seed, SK.prf, PK.seed)` (FIPS 205).
 ///   Signatures: pure SLH-DSA, empty context, deterministic variant.
 /// - FN-DSA-R3: round-3 Falcon. Keygen is `tide-fn-dsa`'s
-///   `keygen_from_seed_pqclean`, a Rust port of the reference keygen driven
-///   by `SHAKE256(seed)` exactly as the reference `crypto_sign_keypair` is,
-///   so it reproduces the round-3 KAT key pairs. Signatures: the detached
-///   PQClean format (`0x30 + logn`, 40-byte nonce, compressed `s`), with
-///   round-3 message hashing `HashToPoint(SHAKE256(nonce || msg))`.
+///   `keygen_from_seed_pqclean`, a Rust port of the reference keygen driven by
+///   `SHAKE256(seed)` exactly as the reference `crypto_sign_keypair` is, so it
+///   reproduces the round-3 KAT key pairs. Signatures: the detached PQClean
+///   format (`0x30 + logn`, 40-byte nonce, compressed `s`), with round-3
+///   message hashing `HashToPoint(SHAKE256(nonce || msg))`.
 #[derive(Default)]
 pub struct RustCryptoBackend;
 

@@ -7,7 +7,8 @@
 //! transitive dependencies. Every client should therefore run [`check`] on the
 //! schemes it uses before computing a root; the CLI does.
 //!
-//! - ML-DSA and SLH-DSA: NIST ACVP keyGen vectors (`kat/nist_acvp_keygen.json`).
+//! - ML-DSA and SLH-DSA: NIST ACVP keyGen vectors
+//!   (`kat/nist_acvp_keygen.json`).
 //! - FN-DSA-R3: every key pair of the round-3 submission's KAT files, pinned by
 //!   `SHA-256` of the public and secret key, with the keygen seed the NIST DRBG
 //!   derives from each entry's seed; and verification by one signature from

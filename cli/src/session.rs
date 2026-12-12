@@ -1,8 +1,10 @@
 //! The connection and signers of an on-chain command.
 
 use {
-    crate::chain::{Auth, Client, NetArgs, Sent, SignerArgs},
-    crate::wallet::WalletArgs,
+    crate::{
+        chain::{Auth, Client, NetArgs, Sent, SignerArgs},
+        wallet::WalletArgs,
+    },
     solana_keypair::Keypair,
     solana_pq_key_registry_keygen::derive::WalletSeed,
     solana_pubkey::Pubkey,
@@ -20,8 +22,8 @@ pub(crate) struct Session {
 }
 
 impl Session {
-    /// Loads the signers and connects. With `--verbose` it prints the wallet and
-    /// its registry.
+    /// Loads the signers and connects. With `--verbose` it prints the wallet
+    /// and its registry.
     pub(crate) fn open(
         net: &NetArgs,
         wallet: &WalletArgs,

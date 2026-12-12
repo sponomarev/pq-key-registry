@@ -7,8 +7,9 @@
 //!                    L    = scheme.keygen_seed_len())
 //! ```
 //!
-//! `tag(t)` is `len(t):u8 || t` ([`solana_pq_key_registry_interface::tag_len`]).
-//! The same PRK also gives the [update lock](solana_pq_key_registry_interface::lock):
+//! `tag(t)` is `len(t):u8 || t`
+//! ([`solana_pq_key_registry_interface::tag_len`]). The same PRK also gives the
+//! [update lock](solana_pq_key_registry_interface::lock):
 //!
 //! ```text
 //! unlock = HKDF-Expand(PRK, info = tag(UNLOCK_TAG) || lock_nonce:[16], L = 32)
