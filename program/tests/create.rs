@@ -12,7 +12,7 @@ use {
     solana_address::Address,
     solana_pq_key_registry_interface::{
         error::RegistryError,
-        instruction,
+        find_registry_address, instruction,
         state::{Registry, ACCOUNT_LEN, ACCOUNT_VERSION},
     },
     solana_program_error::ProgramError,
@@ -126,7 +126,7 @@ fn create_rejects_bad_input() {
     );
 
     // The registry of another wallet.
-    let other = Address::new_unique();
+    let other = on_curve_address();
     let mut ix = env.create_ix(other, h(7));
     ix.accounts[1].pubkey = env.registry;
     let r = env.mollusk.process_instruction(
@@ -322,4 +322,19 @@ fn close_and_create_again_in_one_transaction() {
         }
     );
     assert_eq!(r.get_account(&env.wallet).unwrap().lamports, SOL);
+}
+
+/// The address of an ML-DSA-44 signer (SIMD-0759) is a PDA of the System
+/// Program, but it signs at the top level.
+#[test]
+fn create_rejects_an_ml_dsa_signer() {
+    let mut env = setup();
+    let seeds: [&[u8]; 3] = [b"typed-signer", &[1], &[7; 32]];
+    (env.wallet, _) =
+        Address::find_program_address(&seeds, &solana_system_interface::program::id());
+    (env.registry, env.bump) = find_registry_address(&env.program_id, &env.wallet);
+    assert_eq!(
+        env.create(env.funded(), env.root).0,
+        custom(RegistryError::WalletOffCurve)
+    );
 }

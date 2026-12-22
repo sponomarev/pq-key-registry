@@ -121,7 +121,7 @@ pub fn setup() -> Env {
     let program_id = Address::new_unique();
     let mut mollusk = Mollusk::new(&program_id, "solana_pq_key_registry_program");
     mollusk.warp_to_slot(FIRST_SLOT);
-    let wallet = Address::new_unique();
+    let wallet = on_curve_address();
     let (registry, bump) = find_registry_address(&program_id, &wallet);
     let owner = Owner::new(1);
     let root = owner.root(&wallet);
@@ -134,6 +134,13 @@ pub fn setup() -> Env {
         owner,
         root,
     }
+}
+
+/// A unique address on the ed25519 curve, as `Create` requires of a wallet.
+pub fn on_curve_address() -> Address {
+    std::iter::repeat_with(Address::new_unique)
+        .find(Address::is_on_curve)
+        .unwrap()
 }
 
 pub fn system_account(lamports: u64) -> Account {

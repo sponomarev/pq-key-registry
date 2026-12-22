@@ -30,7 +30,8 @@ use {
 
 const PROGRAM_ID: Address = Address::new_from_array([7; 32]);
 
-/// The first wallet, counting up from zero, whose registry PDA has `bump`.
+/// The first on-curve wallet, counting up from zero, whose registry PDA has
+/// `bump`.
 fn wallet_with_bump(bump: u8) -> (Address, Address) {
     (0u64..)
         .map(|i| {
@@ -38,6 +39,7 @@ fn wallet_with_bump(bump: u8) -> (Address, Address) {
             bytes[..8].copy_from_slice(&i.to_le_bytes());
             Address::new_from_array(bytes)
         })
+        .filter(Address::is_on_curve)
         .find_map(|wallet| {
             let (registry, b) = find_registry_address(&PROGRAM_ID, &wallet);
             (b == bump).then_some((wallet, registry))

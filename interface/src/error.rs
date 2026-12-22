@@ -31,10 +31,12 @@ pub enum RegistryError {
     UpdatedThisSlot = 10,
     /// The authorization's expiry slot has passed.
     AuthorizationExpired = 11,
+    /// `Create` for a wallet that is off the ed25519 curve.
+    WalletOffCurve = 12,
 }
 
 impl RegistryError {
-    pub const ALL: [RegistryError; 12] = [
+    pub const ALL: [RegistryError; 13] = [
         RegistryError::InvalidRegistryAddress,
         RegistryError::AlreadyInitialized,
         RegistryError::Uninitialized,
@@ -47,6 +49,7 @@ impl RegistryError {
         RegistryError::NotTopLevel,
         RegistryError::UpdatedThisSlot,
         RegistryError::AuthorizationExpired,
+        RegistryError::WalletOffCurve,
     ];
 
     /// The error for a `ProgramError::Custom` code, if it is one of ours.

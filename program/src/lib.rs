@@ -250,6 +250,11 @@ fn process_create(
     if !wallet.is_signer() {
         return Err(ProgramError::MissingRequiredSignature);
     }
+    // An ML-DSA-44 signer (SIMD-0759) signs at the top level, but its address
+    // is off the curve.
+    if !wallet.address().is_on_curve() {
+        return Err(err(RegistryError::WalletOffCurve));
+    }
     if !registry.is_writable() {
         return Err(ProgramError::InvalidArgument);
     }
